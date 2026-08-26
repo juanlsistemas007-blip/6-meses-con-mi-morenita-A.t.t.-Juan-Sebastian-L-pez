@@ -14,66 +14,108 @@ const corazones =
     document.getElementById("corazones");
 
 
+
 /* =========================
-   ABRIR
+   ABRIR SORPRESA
 ========================= */
 
-abrir.addEventListener("click", function () {
+abrir.addEventListener(
+    "click",
+    function () {
 
-    lanzarCorazones();
+        lanzarCorazones();
 
-    inicio.classList.remove("activa");
 
-    setTimeout(function () {
+        inicio.classList.remove(
+            "activa"
+        );
 
-        inicio.style.display = "none";
 
-        sorpresa.style.display = "flex";
+        setTimeout(
+            function () {
 
-        setTimeout(function () {
+                inicio.style.display =
+                    "none";
 
-            sorpresa.classList.add("activa");
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+                sorpresa.style.display =
+                    "flex";
 
-        }, 50);
 
-    }, 350);
+                setTimeout(
+                    function () {
 
-});
+                        sorpresa.classList.add(
+                            "activa"
+                        );
+
+
+                        window.scrollTo(
+                            0,
+                            0
+                        );
+
+                    },
+                    50
+                );
+
+            },
+            350
+        );
+
+    }
+);
+
 
 
 /* =========================
    VOLVER
 ========================= */
 
-volver.addEventListener("click", function () {
+volver.addEventListener(
+    "click",
+    function () {
 
-    sorpresa.classList.remove("activa");
+        sorpresa.classList.remove(
+            "activa"
+        );
 
-    setTimeout(function () {
 
-        sorpresa.style.display = "none";
+        setTimeout(
+            function () {
 
-        inicio.style.display = "flex";
+                sorpresa.style.display =
+                    "none";
 
-        setTimeout(function () {
 
-            inicio.classList.add("activa");
+                inicio.style.display =
+                    "flex";
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
 
-        }, 50);
+                setTimeout(
+                    function () {
 
-    }, 350);
+                        inicio.classList.add(
+                            "activa"
+                        );
 
-});
+
+                        window.scrollTo(
+                            0,
+                            0
+                        );
+
+                    },
+                    50
+                );
+
+            },
+            350
+        );
+
+    }
+);
+
 
 
 /* =========================
@@ -83,26 +125,32 @@ volver.addEventListener("click", function () {
 function crearCorazon(x, y) {
 
     const corazon =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     corazon.className =
         "corazon-flotante";
 
 
     const lista = [
+
         "❤️",
         "💕",
         "💗",
         "💖",
         "💓",
         "💘"
+
     ];
 
 
     corazon.textContent =
         lista[
             Math.floor(
-                Math.random() * lista.length
+                Math.random() *
+                lista.length
             )
         ];
 
@@ -110,24 +158,34 @@ function crearCorazon(x, y) {
     corazon.style.left =
         x + "px";
 
+
     corazon.style.top =
         y + "px";
 
 
     corazon.style.animationDuration =
-        (1.5 + Math.random() * 1.5) + "s";
+        (
+            1.5 +
+            Math.random() * 1.5
+        ) + "s";
 
 
-    corazones.appendChild(corazon);
+    corazones.appendChild(
+        corazon
+    );
 
 
-    setTimeout(function () {
+    setTimeout(
+        function () {
 
-        corazon.remove();
+            corazon.remove();
 
-    }, 3000);
+        },
+        3000
+    );
 
 }
+
 
 
 /* =========================
@@ -139,38 +197,56 @@ function lanzarCorazones() {
     const centroX =
         window.innerWidth / 2;
 
+
     const centroY =
         window.innerHeight / 2;
 
 
-    for (let i = 0; i < 35; i++) {
+    for (
+        let i = 0;
+        i < 35;
+        i++
+    ) {
 
-        setTimeout(function () {
+        setTimeout(
+            function () {
 
-            const x =
-                centroX +
-                (Math.random() - 0.5) *
-                window.innerWidth *
-                0.8;
-
-
-            const y =
-                centroY +
-                (Math.random() - 0.5) *
-                180;
+                const x =
+                    centroX +
+                    (
+                        Math.random() -
+                        0.5
+                    ) *
+                    window.innerWidth *
+                    0.8;
 
 
-            crearCorazon(x, y);
+                const y =
+                    centroY +
+                    (
+                        Math.random() -
+                        0.5
+                    ) *
+                    180;
 
-        }, i * 70);
+
+                crearCorazon(
+                    x,
+                    y
+                );
+
+            },
+            i * 70
+        );
 
     }
 
 }
 
 
+
 /* =========================
-   CORAZONES AL TOCAR
+   CORAZÓN AL TOCAR
 ========================= */
 
 document.addEventListener(
@@ -178,9 +254,12 @@ document.addEventListener(
     function (evento) {
 
         if (
-            evento.target.tagName === "BUTTON"
+            evento.target.tagName ===
+            "BUTTON"
         ) {
+
             return;
+
         }
 
 
