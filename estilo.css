@@ -1,0 +1,1113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family: "Times New Roman", serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #64102f,
+            #260611 50%,
+            #070106 100%
+        );
+}
+
+
+/* =========================
+   FONDO
+========================= */
+
+.fondo {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.fondo span {
+    position: absolute;
+
+    bottom: -50px;
+
+    color: rgba(255, 190, 210, 0.7);
+
+    font-size: 24px;
+
+    animation: subir 10s linear infinite;
+}
+
+.fondo span:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.fondo span:nth-child(2) {
+    left: 15%;
+    animation-delay: 2s;
+}
+
+.fondo span:nth-child(3) {
+    left: 25%;
+    animation-delay: 4s;
+}
+
+.fondo span:nth-child(4) {
+    left: 35%;
+    animation-delay: 1s;
+}
+
+.fondo span:nth-child(5) {
+    left: 45%;
+    animation-delay: 5s;
+}
+
+.fondo span:nth-child(6) {
+    left: 55%;
+    animation-delay: 3s;
+}
+
+.fondo span:nth-child(7) {
+    left: 65%;
+    animation-delay: 6s;
+}
+
+.fondo span:nth-child(8) {
+    left: 75%;
+    animation-delay: 2s;
+}
+
+.fondo span:nth-child(9) {
+    left: 85%;
+    animation-delay: 7s;
+}
+
+.fondo span:nth-child(10) {
+    left: 95%;
+    animation-delay: 4s;
+}
+
+@keyframes subir {
+
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   PANTALLAS
+========================= */
+
+.pantalla {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 30px 15px;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.pantalla.activa {
+    display: flex;
+
+    animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   TARJETA
+========================= */
+
+.tarjeta {
+
+    width: 100%;
+
+    max-width: 720px;
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(95, 10, 43, 0.96),
+            rgba(22, 2, 11, 0.98)
+        );
+
+    border:
+        1px solid
+        rgba(255, 180, 205, 0.35);
+
+    box-shadow:
+        0 0 35px
+        rgba(255, 30, 90, 0.2);
+}
+
+
+/* =========================
+   TÍTULOS
+========================= */
+
+.pequeno {
+    color: #ffd0df;
+
+    font-size: 18px;
+
+    margin-bottom: 15px;
+}
+
+h1 {
+
+    font-size:
+        clamp(45px, 8vw, 75px);
+
+    margin-bottom: 5px;
+
+    text-shadow:
+        0 0 15px
+        rgba(255, 70, 120, 0.8);
+}
+
+.subtitulo {
+
+    font-size: 28px;
+
+    color: #ffb3ca;
+
+    font-style: italic;
+}
+
+
+/* =========================
+   CORAZÓN
+========================= */
+
+.zona-corazon {
+
+    height: 315px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin-top: 10px;
+}
+
+.corazon {
+
+    position: relative;
+
+    width: 190px;
+    height: 190px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff174f,
+            #980038
+        );
+
+    transform: rotate(-45deg);
+
+    animation: latido 1.4s infinite;
+
+    box-shadow:
+        0 0 30px #ff174f,
+        0 0 70px rgba(255, 20, 80, 0.4);
+}
+
+.corazon::before,
+.corazon::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff174f,
+            #980038
+        );
+}
+
+.corazon::before {
+
+    top: -95px;
+    left: 0;
+}
+
+.corazon::after {
+
+    top: 0;
+    left: 95px;
+}
+
+@keyframes latido {
+
+    0%,
+    100% {
+        transform:
+            rotate(-45deg)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            rotate(-45deg)
+            scale(1.08);
+    }
+}
+
+
+/* =========================
+   NOMBRES
+========================= */
+
+.nombres {
+
+    position: absolute;
+
+    z-index: 10;
+
+    width: 190px;
+    height: 190px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transform: rotate(45deg);
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+        0 2px 6px black;
+}
+
+.nombres b {
+
+    font-size: 30px;
+
+    margin: 3px 0;
+}
+
+
+/* =========================
+   CONTADOR
+========================= */
+
+.contador {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 30px;
+}
+
+.contador div {
+
+    width: 125px;
+
+    padding: 15px 10px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+    border:
+        1px solid
+        rgba(255,180,205,0.2);
+}
+
+.contador strong {
+
+    display: block;
+
+    color: #ffb5ca;
+
+    font-size: 30px;
+}
+
+.contador small {
+
+    color: #f5dce5;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   PALABRAS BONITAS
+========================= */
+
+.palabras {
+
+    max-width: 610px;
+
+    margin: auto;
+}
+
+.palabras p {
+
+    color: #f7e4eb;
+
+    font-size: 20px;
+
+    line-height: 1.75;
+
+    margin-bottom: 20px;
+}
+
+.palabras .frase-especial {
+
+    color: #ff9fba;
+
+    font-size: 27px;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 12px
+        rgba(255,50,100,0.5);
+}
+
+
+/* =========================
+   BOTONES
+========================= */
+
+button {
+
+    border: none;
+
+    outline: none;
+
+    width: auto;
+
+    min-width: 250px;
+
+    max-width: 100%;
+
+    padding:
+        16px 25px;
+
+    margin-top: 15px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff3864,
+            #a5003d
+        );
+
+    font-family:
+        "Times New Roman",
+        serif;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 30px
+        rgba(255,20,80,0.35);
+
+    transition: 0.3s;
+
+    -webkit-tap-highlight-color:
+        transparent;
+}
+
+button:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+}
+
+button:active {
+
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   SEGUNDA PESTAÑA
+========================= */
+
+.sorpresa-card {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    padding: 55px 35px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(101,10,43,0.97),
+            rgba(20,2,10,0.98)
+        );
+
+    border:
+        1px solid
+        rgba(255,180,205,0.35);
+
+    box-shadow:
+        0 0 50px
+        rgba(255,30,90,0.25);
+
+    animation:
+        aparecerSorpresa 1s ease;
+}
+
+@keyframes aparecerSorpresa {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(40px)
+            scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.corazon-pequeno {
+
+    font-size: 65px;
+
+    animation:
+        latidoSimple 1.2s infinite;
+}
+
+@keyframes latidoSimple {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+.destacado {
+
+    color: #ffb3ca;
+
+    font-size: 28px;
+
+    margin-top: 15px;
+
+    font-style: italic;
+}
+
+.sorpresa-card h2 {
+
+    font-size:
+        clamp(45px, 9vw, 70px);
+
+    margin-top: 10px;
+
+    text-shadow:
+        0 0 20px
+        rgba(255,50,100,0.7);
+}
+
+.separador {
+
+    width: 120px;
+
+    height: 2px;
+
+    margin:
+        30px auto;
+
+    background: #ff91af;
+}
+
+.mensaje-grande {
+
+    font-size: 22px;
+
+    line-height: 1.8;
+
+    color: #f8dfe7;
+}
+
+.mensaje-grande strong {
+
+    display: block;
+
+    font-size:
+        clamp(20px, 5vw, 30px);
+
+    margin-top: 8px;
+}
+
+.mensaje-cariño {
+
+    margin-top: 30px;
+
+    font-size: 25px;
+
+    color: #ffb4ca;
+
+    letter-spacing: 2px;
+}
+
+.decoracion {
+
+    margin: 30px 0;
+
+    font-size: 25px;
+
+    color: #ff8dab;
+
+    letter-spacing: 8px;
+}
+
+.morenita {
+
+    font-size: 23px;
+
+    line-height: 1.7;
+
+    color: #f5dce5;
+}
+
+.morenita span {
+
+    display: block;
+
+    font-size:
+        clamp(28px, 7vw, 45px);
+
+    color: #ff9fba;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 15px
+        rgba(255,50,100,0.5);
+}
+
+.final {
+
+    margin-top: 30px;
+
+    color: #f6dce5;
+
+    font-size: 19px;
+
+    line-height: 1.7;
+}
+
+.corazones-finales {
+
+    margin-top: 30px;
+
+    font-size: 30px;
+
+    letter-spacing: 12px;
+
+    animation:
+        aparecerCorazones 1.5s infinite alternate;
+}
+
+@keyframes aparecerCorazones {
+
+    from {
+        opacity: .5;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+
+/* =========================
+   CORAZONES AL TOCAR
+========================= */
+
+.corazon-flotante {
+
+    position: fixed;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    font-size: 25px;
+
+    animation:
+        subirCorazon 2s ease forwards;
+}
+
+@keyframes subirCorazon {
+
+    0% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateY(-220px)
+            scale(1.8)
+            rotate(25deg);
+    }
+}
+
+
+/* =====================================
+   📱 ANDROID + IPHONE
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    .pantalla {
+
+        min-height: 100svh;
+
+        padding:
+            18px 10px;
+    }
+
+
+    .tarjeta,
+    .sorpresa-card {
+
+        padding:
+            30px 17px;
+
+        border-radius: 24px;
+    }
+
+
+    .pequeno {
+
+        font-size: 16px;
+
+        line-height: 1.4;
+    }
+
+
+    h1 {
+
+        font-size: 43px;
+
+        line-height: 1.1;
+    }
+
+
+    .subtitulo {
+
+        font-size: 23px;
+    }
+
+
+    /* CORAZÓN MÁS PEQUEÑO */
+
+    .zona-corazon {
+
+        height: 255px;
+
+        margin-top: 0;
+    }
+
+
+    .corazon {
+
+        width: 145px;
+
+        height: 145px;
+    }
+
+
+    .corazon::before,
+    .corazon::after {
+
+        width: 145px;
+
+        height: 145px;
+    }
+
+
+    .corazon::before {
+
+        top: -72px;
+    }
+
+
+    .corazon::after {
+
+        left: 72px;
+    }
+
+
+    .nombres {
+
+        width: 145px;
+
+        height: 145px;
+
+        font-size: 14px;
+    }
+
+
+    .nombres b {
+
+        font-size: 24px;
+    }
+
+
+    /* CONTADOR */
+
+    .contador {
+
+        gap: 7px;
+    }
+
+
+    .contador div {
+
+        width: 90px;
+
+        padding:
+            11px 5px;
+    }
+
+
+    .contador strong {
+
+        font-size: 24px;
+    }
+
+
+    .contador small {
+
+        font-size: 13px;
+    }
+
+
+    /* TEXTO */
+
+    .palabras p {
+
+        font-size: 18px;
+
+        line-height: 1.65;
+
+        margin-bottom: 18px;
+    }
+
+
+    .palabras .frase-especial {
+
+        font-size: 23px;
+
+        line-height: 1.4;
+    }
+
+
+    /* BOTÓN */
+
+    button {
+
+        width: 92%;
+
+        min-width: 0;
+
+        font-size: 18px;
+
+        padding:
+            15px 15px;
+    }
+
+
+    /* SORPRESA */
+
+    .sorpresa-card {
+
+        padding:
+            35px 17px;
+    }
+
+
+    .corazon-pequeno {
+
+        font-size: 55px;
+    }
+
+
+    .destacado {
+
+        font-size: 22px;
+
+        line-height: 1.4;
+    }
+
+
+    .sorpresa-card h2 {
+
+        font-size: 43px;
+    }
+
+
+    .mensaje-grande {
+
+        font-size: 18px;
+
+        line-height: 1.7;
+    }
+
+
+    .mensaje-grande strong {
+
+        font-size: 20px;
+
+        line-height: 1.4;
+    }
+
+
+    .mensaje-cariño {
+
+        font-size: 19px;
+
+        line-height: 1.5;
+
+        letter-spacing: 1px;
+    }
+
+
+    .decoracion {
+
+        font-size: 20px;
+
+        letter-spacing: 5px;
+    }
+
+
+    .morenita {
+
+        font-size: 19px;
+    }
+
+
+    .morenita span {
+
+        font-size: 29px;
+
+        line-height: 1.3;
+    }
+
+
+    .final {
+
+        font-size: 18px;
+    }
+
+}
+
+
+/* =====================================
+   📱 CELULARES PEQUEÑOS
+===================================== */
+
+@media screen and (max-width: 380px) {
+
+    .tarjeta,
+    .sorpresa-card {
+
+        padding:
+            25px 12px;
+    }
+
+
+    h1 {
+
+        font-size: 38px;
+    }
+
+
+    .subtitulo {
+
+        font-size: 21px;
+    }
+
+
+    .zona-corazon {
+
+        height: 225px;
+    }
+
+
+    .corazon {
+
+        width: 125px;
+
+        height: 125px;
+    }
+
+
+    .corazon::before,
+    .corazon::after {
+
+        width: 125px;
+
+        height: 125px;
+    }
+
+
+    .corazon::before {
+
+        top: -62px;
+    }
+
+
+    .corazon::after {
+
+        left: 62px;
+    }
+
+
+    .nombres {
+
+        width: 125px;
+
+        height: 125px;
+
+        font-size: 12px;
+    }
+
+
+    .nombres b {
+
+        font-size: 21px;
+    }
+
+
+    .contador div {
+
+        width: 82px;
+    }
+
+
+    .palabras p {
+
+        font-size: 17px;
+    }
+
+}
